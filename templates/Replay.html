@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+{% load static %}
+{% static 'images' as image%}
+<html>
+    <head>
+        <title>Basketball Replay</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" type="text/css" href="{% static 'replay.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1> Watch NBA Replays</h1>
+
+            <div class="box">
+                <ul >
+                    <li> <a class="tete" href="{% url 'Homes' %}" >Home</a> </li>
+                    <li> <a class="tete" href="./p" >PROGRAM</a> </li>
+                    <li> <a class="tete" href="{% url 'replay' %}" >Replay</a> </li>
+                    <li> <a class="tete" href="./p" >Live</a> </li>               
+                    <li> <a class="tete" href="./p" >Statistics</a> </li>
+                    <li> <a class="tete" href="./p" >Players</a> </li>
+                    <li> <a class="tete" href="./p" >Teams</a> </li>
+                </ul> 
+              </div>
+        </header>
+
+
+        <div class="content">
+
+            {% for content in page_objects %}
+
+            <div class="small_content">
+                <div class="poster"> <a class="video" href="{% url 'watch' pk=content.pk %}" target="_blank"> <div class="image"> <img src="{{content.img.url}}" > </div> </a> 
+                <figcaption>{{content.title}} </figcaption>
+                </div>
+                <div>{{content.desc}}</div> 
+            </div> 
+            {% endfor %}
+        </div> <hr>
+
+
+<!--
+        {{ page_objects }}
+        <br/>
+       Has Next: {{ page_objects.has_next }}
+       <br/>
+-->
+        <div class="pagination">
+
+            {% if page_objects.has_previous %}
+                <a href="?page={{ page_objects.previous_page_number }}" class="number" >Prev</a>
+
+            {% if page_objects.number > 3 %}
+                <a href="?page=1" class="number">1</a>
+                {% if page_objects.number > 4 %}
+                    <a class="number">...</a>
+                {% endif %}
+            {% endif %}
+            {% endif %}
+
+            {% for num in page_objects.paginator.page_range %}
+                {% if page_objectsj.number == num %}
+                    <a href="?page={{ num }}" > <strong id = "act"> {{ num }} </strong></a>
+                    {% elif num > page_objects.number|add:'-3' and num < page_objects.number|add:'3' %}
+                    <a href="?page={{ num }}" class="number"> {{ num }} </a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_objects.has_next %}
+                {% if page_objects.number < page_objects.paginator.num_pages|add:'-3' %}
+                    <a class="number">...</a>
+                    <a href="?page={{ page_objects.paginator.num_pages }}" class="number"> {{ page_objects.paginator.num_pages }} </a>
+                {% elif page_objects.number < page_objects.paginator.num_pages|add:'-2' %}
+                    <a href="?page={{ page_objects.paginator.num_pages }}" class="number"> {{ page_objects.paginator.num_pages }} </a>
+            {% endif %}
+
+            <a href="?page={{ page_objects.next_page_number }}" class="number">Next</a>
+            {% endif %}
+
+        </div>
+
+       
+    </body>
+</html>

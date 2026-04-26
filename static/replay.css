@@ -1,0 +1,138 @@
+html{
+    background-color: rgba(128, 128, 128, 0.285);
+}
+
+header{
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: rgb(8, 33, 145);
+    color: white;
+}
+
+.small_content{
+    display: inline-block;
+    padding: 40px;
+    background-color: whitesmoke;
+    margin: 30px;
+    height: 430px;
+    width: 400px;
+    translate: 50%;
+    text-align: center;
+    /* Add shadows to create the "card" effect */
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.small_content:hover{
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.821);
+}
+
+
+img, .poster{
+    text-align: center;
+    display: inline-block;
+    height: 400px;
+    width: 400px;
+}
+
+.box{
+
+    width: 100%;
+    padding-top: 65px;
+}
+
+
+li{
+    display: inline-block;
+
+    padding-right: 130px;
+
+}
+
+ul{
+    background: whitesmoke;
+}
+
+
+a.tete{
+    color: black; 
+    font-family:cursive; 
+    font-size: large;
+    text-decoration: none;
+
+}
+
+a.tete:hover{
+    color: red;
+    text-decoration:underline;
+    background-color: rgba(128, 128, 128, 0.164);
+}
+
+a.tete:visited{
+    color: black;
+    text-decoration: none;
+}
+
+a.video:hover{
+    text-decoration: none;
+}
+
+.pagination{
+    width: 100%;
+    text-align: center;
+    color: black;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    text-decoration: none;
+
+}
+
+.pagination::after{
+    color: black;
+    text-decoration: none;
+}
+
+a.number{
+    border: 1px solid rgba(0, 0, 0, 0.621);
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    text-decoration: none;
+    margin: 5px;
+}
+
+a.number:visited{
+    color: blue;
+    text-decoration: none;
+}
+
+a.number:hover{
+    text-decoration: underline;
+    background-color: red;
+    transition: 0.7s;
+}
+
+a.number:after{
+    text-decoration: none;
+}
+
+.act{
+    background-color: brown;
+}
+strong{
+    margin: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.621);
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    color: brown;
+    background-color: red;
+}
+
+
+img{
+    border: 3px solid red;
+    height: 300px;
+    width: 300px;
+}

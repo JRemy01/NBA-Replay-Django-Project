@@ -1,0 +1,102 @@
+<!-- my_template.html --> 
+<!DOCTYPE html> 
+{% load static %}
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" type="text/css" href="{% static 'watch.css' %}"/>
+    <title>NBA Replay</title> 
+</head> 
+<body> 
+    <header>
+        <h1> Watch NBA Replays</h1>
+
+        <div class="box">
+            <ul >
+                <li> <a class="tete" href="{% url 'Homes' %}" >Home</a> </li>
+                <li> <a class="tete" href="./p" >PROGRAM</a> </li>
+                <li> <a class="tete" href="{% url 'replay' %}" >Replay</a> </li>
+                <li> <a class="tete" href="./p" >Live</a> </li>               
+                <li> <a class="tete" href="./p" >Statistics</a> </li>
+                <li> <a class="tete" href="./p" >Players</a> </li>
+                <li> <a class="tete" href="./p" >Teams</a> </li>
+            </ul> 
+          </div>
+    </header>
+
+    <div>
+        <h2 style="text-align: center;"> {{game.title}}</h2>
+    </div>
+
+
+    {% if game.lien == True %}
+    <h3> --------------------------------------------------------------- </h3>
+    <div class="video" style="text-align: center;">
+        <iframe
+            width="640"
+            height="360"
+            src="{{ game.link }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            sandbox="allow-scripts allow-same-origin allow-presentation">
+        </iframe>
+    </div>
+    <h3> --------------------------------------------------------------- </h3>
+    {% endif %}
+    <br/>
+
+    {% if game.lien_2 == True %}
+    <h3> PART 1 </h3>
+    <div class="video" style="text-align: center;">
+        <iframe
+            width="640"
+            height="360"
+            src="{{ game.link_2 }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            sandbox="allow-scripts allow-same-origin allow-presentation">
+        </iframe>
+    </div>
+    {% endif %}
+    <br/>
+
+    {% if game.lien_3 == True %}
+    <h3> PART 2 </h3>
+    <div class="video" style="text-align: center;">
+        <iframe
+            width="640"
+            height="360"
+            src="{{ game.link_3 }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            sandbox="allow-scripts allow-same-origin allow-presentation">
+        </iframe>
+    </div>
+    <h3> --------------------------------------------------------------- </h3>
+    {% endif %}
+    <br/>
+
+
+    {% if game.lien_4 == True %}
+    
+    <div class="video" style="text-align: center;">
+        <iframe
+            width="640"
+            height="360"
+            src="{{ game.link_4 }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            sandbox="allow-scripts allow-same-origin allow-presentation">
+        </iframe>
+    </div>
+    {% endif %}
+    <br/>
+
+    
+</body> 
+</html> 

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+{% static 'images' as image%}
+<html>
+    <head>
+        <title>Basketball Replay</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" type="text/css" href="{% static 'replay.css' %}"/>
+    </head>
+    <body>
+        <header>
+            <h1> Watch NBA Replays</h1>
+
+            <div class="box">
+                <ul >
+                    <li> <a class="tete" href="{% url 'Home' %}" >Home</a> </li>
+                    <li> <a class="tete" href="https://www.w3schools.com/" >PROGRAM</a> </li>
+                    <li> <a class="tete" href="{% url 'Game-Replay' %}" >Replay</a> </li>
+                    <li> <a class="tete" href="./p" >Live</a> </li>               
+                    <li> <a class="tete" href="./p" >Statistics</a> </li>
+                    <li> <a class="tete" href="./p" >Players</a> </li>
+                    <li> <a class="tete" href="./p" >Teams</a> </li>
+                </ul> 
+              </div>
+        </header>
+
+
+        <div class="content">
+
+            {% for content in contents %}
+
+            <div class="small_content">
+                <div class="poster"> <a class="video" href="{% url 'watch'%}" target="_blank"> <img src="{{content.img.url}}" > </a>
+                <figcaption>{{content.title}} </figcaption>
+                </div>
+                <div>{{content.desc}}</div> 
+            </div> 
+            {% endfor %}
+        </div>
+    </body>
+</html>

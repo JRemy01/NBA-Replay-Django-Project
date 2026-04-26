@@ -1,0 +1,57 @@
+.box{
+
+    width: 100%;
+    padding-top: 65px;
+}
+
+header{
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: rgb(8, 33, 145);
+    color: white;
+}
+
+li{
+    display: inline-block;
+
+    padding-right: 130px;
+
+}
+
+ul{
+    background: whitesmoke;
+}
+
+
+a.tete{
+    color: black; 
+    font-family:cursive; 
+    font-size: large;
+    text-decoration: none;
+
+}
+
+a.tete:hover{
+    color: red;
+    text-decoration:underline;
+    background-color: rgba(128, 128, 128, 0.164);
+}
+
+a.tete:visited{
+    color: black;
+    text-decoration: none;
+}
+
+
+
+
+iframe{
+      width: 640px;
+    height: 360px;
+    text-align: center;
+}
+
+
+h3{
+    text-align: center;
+}

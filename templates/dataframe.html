@@ -1,0 +1,51 @@
+<!-- my_template.html --> 
+<!DOCTYPE html> 
+{% load static %}
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" type="text/css" href="{% static 'design.css' %}"/>
+    <title>DataFrame Table</title> 
+</head> 
+<body> 
+    <div class="headd">
+      <h1> NBA STATS</h1>
+
+      <div class="box">
+        <ul >
+          <li> <a href="{% url 'Homes' %}" >Home</a> </li>
+          <li> <a href="./p" >PROGRAM</a> </li>
+          <li> <a href="{% url 'replay' %}" >Replay</a> </li>
+          <li> <a href="./p" >Live</a> </li>               
+          <li> <a href="./p" >Statistics</a> </li>
+          <li> <a href="./p" >Players</a> </li>
+          <li> <a href="./p" >Teams</a> </li>
+        </ul> 
+      </div>
+    </div>
+  
+    <div class="bod" style= "width:1000px; overflow:auto;">
+        <table class="table table-bordered table-light" style="margin-left:auto; margin-right:auto;">
+          <thead >
+            <tr>
+              {% for col in table.columns %}
+                <th style="text-align:center">{{col}}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table.itertuples %}
+              <tr>
+                {% for cell in row|slice:"1:" %}
+                  <td style="text-align:center">{{cell}}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+</body> 
+</html> 
+
+

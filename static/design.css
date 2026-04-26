@@ -1,0 +1,134 @@
+.headd{
+    text-align: center;
+    background-color: rgb(8, 33, 145);
+    color: white;
+    height: 160px;
+}
+
+
+.bod{
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 25px;
+}
+
+
+table{
+    /*border-collapse: collapse;*/
+    border-spacing: 0px;
+}
+
+
+th, td {
+    padding: 15px;
+  }
+
+
+tr>th{
+    color: white;
+    background-color: rgba(8, 33, 145);
+    
+}
+
+
+td:nth-child(1) {  
+    /* your stuff here */
+    color: rgba(0, 0, 0, 0.59);
+    font-weight: lighter;
+  }
+
+td:nth-child(2) {  
+    /* your stuff here */
+    color: rgba(8, 33, 145);
+    font-weight: bold;
+  }
+
+
+
+.bod td:nth-child(2),.bod tr:nth-child(even) {  
+    /* your stuff here */
+    background: white;
+  }
+
+
+.bod tr:nth-child(even) {  
+    /* your stuff here */
+    background-color: lightyellow;
+  }
+
+
+th{
+    font-weight: lighter;
+   
+}
+
+
+.bod th:nth-child(1),
+.bod td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    width: 35px;
+    min-width: 75px;
+    /*border-right: 1px solid rgba(0, 0, 0, 0.065);*/
+
+}
+
+
+.bod th:nth-child(2),
+.bod td:nth-child(2) {
+    position: sticky;
+    left: 105px;
+    width: 150px;
+    min-width: 159px;
+    border-right: 1px solid gray;
+}
+
+a{
+    color: black; 
+    font-family:cursive; 
+    font-size: large;
+    text-decoration: none;
+
+}
+
+a:hover{
+    color: red;
+    text-decoration:underline;
+    background-color: rgba(128, 128, 128, 0.164);
+}
+
+a:visited{
+    color: black;
+    text-decoration: none;
+}
+
+
+.bod th:nth-child(1) ,
+.bod th:nth-child(2),.bod td:nth-child(1),
+.bod td:nth-child(2){
+    z-index: 2;
+}
+
+
+.box{
+
+    width: 100%;
+    padding-top: 65px;
+}
+
+
+li{
+    display: inline-block;
+
+    padding-right: 130px;
+
+}
+
+ul{
+    background: whitesmoke;
+}
+
+
+
+
+
